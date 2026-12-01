@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="weakside">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -8,7 +8,7 @@
     <!-- Favicon & Branding -->
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-    <meta name="theme-color" content="#04070e">
+    <meta name="theme-color" content="#07060a">
 
     <!-- Primary SEO Metadata -->
     <meta name="description" content="IGEV is a lightweight, zero-backend Gantt chart editor and roadmap planner in a single HTML file. Drag-and-drop scheduling, Git-committable, 100% offline.">
@@ -31,7 +31,7 @@
     <script>
       (function() {
         try {
-          var t = localStorage.getItem('igev_theme') || 'light';
+          var t = localStorage.getItem('igev_theme') || 'weakside';
           document.documentElement.setAttribute('data-theme', t);
         } catch(e) {}
       })();
@@ -259,6 +259,266 @@
             --selected-bg: rgba(55, 136, 255, 0.16);
             --task-text-shadow: 0 1px 2px rgba(0,0,0,0.8);
             --active-row-height: 35px;
+        }
+
+        [data-theme="weakside"] {
+            --wp-void: #07060a;
+            --wp-abyss: #0c0b12;
+            --wp-panel: #121119;
+            --wp-raise: #1b1926;
+            --wp-line: #2c283c;
+            --wp-line2: #4f496b;
+            --wp-ink: #f3f1f8;
+            --wp-dim: #b2adc4;
+            --wp-faint: #8a84a0;
+            --wp-cyan: #3b82f6;
+            --wp-amber: #f28c18;
+            --wp-magenta: #9d6bff;
+            --wp-lime: #34d399;
+
+            --ws-void: #07060a;
+            --ws-chrome: #0c0b12;
+            --ws-panel: #121119;
+            --ws-control: #1b1926;
+            --ws-control-hover: #262334;
+            --ws-border: #2c283c;
+            --ws-border-hi: #4f496b;
+            --ws-divider: #322f40;
+            --ws-ink: #f3f1f8;
+            --ws-ink-secondary: #b2adc4;
+            --ws-briar: #9d6bff;
+            --ws-tangerine: #f28c18;
+            --ws-emerald: #34d399;
+            --ws-red: #ef4444;
+            --ws-acc: #3b82f6;
+
+            --bg: var(--ws-void);
+            --bg-surface: var(--ws-chrome);
+            --bg-raised: var(--ws-control);
+            --bg-panel: var(--ws-panel);
+            --border: var(--ws-border);
+            --border-strong: var(--ws-border-hi);
+            --text: var(--ws-ink);
+            --text-dim: var(--ws-ink-secondary);
+            --text-faint: var(--wp-faint);
+            --accent: var(--ws-acc);
+            --accent-2: var(--ws-tangerine);
+            --accent-3: var(--ws-briar);
+            --accent-4: var(--ws-emerald);
+            --shadow-glow: none;
+
+            --font-body: 'Space Grotesk', system-ui, sans-serif;
+            --font-display: 'Chakra Petch', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+            --task-default: #3b82f6;
+            --task-project: #34d399;
+            --task-milestone: #f28c18;
+            --link-default: #9d6bff;
+            --weekend-bg: rgba(157, 107, 255, 0.04);
+            --selected-bg: rgba(59, 130, 246, 0.14);
+            --task-text-shadow: 0 1px 2px rgba(7, 6, 10, 0.85);
+            --active-row-height: 35px;
+            color-scheme: dark;
+        }
+
+        [data-theme="weakside"] ::selection {
+            background: rgba(157, 107, 255, 0.30);
+            color: #f3f1f8;
+        }
+
+        [data-theme="weakside"] :focus-visible {
+            outline: 2px solid #9d6bff;
+            outline-offset: 2px;
+        }
+
+        /* Weakside Structural Geometry: Zero-radius frames, L-brackets, 45° chamfers */
+        [data-theme="weakside"] .controls,
+        [data-theme="weakside"] .brand-logo,
+        [data-theme="weakside"] button,
+        [data-theme="weakside"] a.toolbar-btn,
+        [data-theme="weakside"] .search-input,
+        [data-theme="weakside"] .dropdown-menu,
+        [data-theme="weakside"] .dropdown-item,
+        [data-theme="weakside"] .theme-select,
+        [data-theme="weakside"] .modal-box,
+        [data-theme="weakside"] .modal-input,
+        [data-theme="weakside"] .gantt_cal_light,
+        [data-theme="weakside"] .gantt_cal_light input,
+        [data-theme="weakside"] .gantt_cal_light select,
+        [data-theme="weakside"] .gantt_cal_light textarea,
+        [data-theme="weakside"] .gantt_btn_set,
+        [data-theme="weakside"] .gantt_task_line,
+        [data-theme="weakside"] .gantt_task_progress,
+        [data-theme="weakside"] .app-footer,
+        [data-theme="weakside"] .toast,
+        [data-theme="weakside"] .save-indicator,
+        [data-theme="weakside"] .search-count-badge,
+        [data-theme="weakside"] .context-menu,
+        [data-theme="weakside"] .context-menu-item {
+            border-radius: 0 !important;
+        }
+
+        [data-theme="weakside"] .controls {
+            background: rgba(12, 11, 18, 0.92);
+            border-bottom: 1px solid #2c283c;
+        }
+
+        [data-theme="weakside"] .controls h2 {
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        [data-theme="weakside"] .badge-version {
+            border-radius: 0;
+            background: #121119;
+            border: 1px solid #2c283c;
+            color: #9d6bff;
+            padding: 2px 10px 2px 6px;
+            clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+        }
+
+        [data-theme="weakside"] button.primary-btn,
+        [data-theme="weakside"] a.toolbar-btn.primary-btn {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: #07060a;
+            font-weight: 700;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+        }
+
+        [data-theme="weakside"] button.primary-btn:hover,
+        [data-theme="weakside"] a.toolbar-btn.primary-btn:hover {
+            background: #60a5fa;
+            border-color: #60a5fa;
+            color: #07060a;
+        }
+
+        [data-theme="weakside"] button.secondary,
+        [data-theme="weakside"] .dropdown-btn {
+            position: relative;
+            background: #1b1926;
+            border: 1px solid #2c283c;
+            color: #b2adc4;
+            transition: background-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1), color 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        [data-theme="weakside"] button.secondary::before,
+        [data-theme="weakside"] .dropdown-btn::before,
+        [data-theme="weakside"] button.secondary::after,
+        [data-theme="weakside"] .dropdown-btn::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            pointer-events: none;
+            transition: width 150ms cubic-bezier(0.2, 0.8, 0.2, 1), height 150ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        [data-theme="weakside"] button.secondary::before,
+        [data-theme="weakside"] .dropdown-btn::before {
+            top: -1px;
+            left: -1px;
+            border-top: 1.5px solid rgba(178, 173, 196, 0.85);
+            border-left: 1.5px solid rgba(178, 173, 196, 0.85);
+        }
+
+        [data-theme="weakside"] button.secondary::after,
+        [data-theme="weakside"] .dropdown-btn::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 1.5px solid rgba(178, 173, 196, 0.85);
+            border-right: 1.5px solid rgba(178, 173, 196, 0.85);
+        }
+
+        [data-theme="weakside"] button.secondary:hover,
+        [data-theme="weakside"] .dropdown-btn:hover {
+            background: #262334;
+            border-color: #4f496b;
+            color: #f3f1f8;
+        }
+
+        [data-theme="weakside"] button.secondary:hover::before,
+        [data-theme="weakside"] .dropdown-btn:hover::before,
+        [data-theme="weakside"] button.secondary:hover::after,
+        [data-theme="weakside"] .dropdown-btn:hover::after {
+            width: 9px;
+            height: 9px;
+            border-color: #9d6bff;
+        }
+
+        [data-theme="weakside"] .modal-box,
+        [data-theme="weakside"] .dropdown-menu,
+        [data-theme="weakside"] .gantt_cal_light {
+            background: #121119;
+            border: 1px solid #2c283c;
+            box-shadow: none;
+        }
+
+        [data-theme="weakside"] .modal-box::before,
+        [data-theme="weakside"] .modal-box::after {
+            content: '';
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            pointer-events: none;
+            transition: border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        [data-theme="weakside"] .modal-box::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid #4f496b;
+            border-left: 2px solid #4f496b;
+        }
+
+        [data-theme="weakside"] .modal-box::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 2px solid #4f496b;
+            border-right: 2px solid #4f496b;
+        }
+
+        [data-theme="weakside"] .modal-box:hover::before,
+        [data-theme="weakside"] .modal-box:hover::after {
+            border-color: rgba(157, 107, 255, 0.7);
+        }
+
+        [data-theme="weakside"] .modal-close:hover,
+        [data-theme="weakside"] .search-clear:hover {
+            background: rgba(239, 68, 68, 0.18) !important;
+            border-color: #ef4444 !important;
+            color: #ef4444 !important;
+        }
+
+        [data-theme="weakside"] ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        [data-theme="weakside"] ::-webkit-scrollbar-track {
+            background: #07060a;
+        }
+        [data-theme="weakside"] ::-webkit-scrollbar-thumb {
+            background: #2c283c;
+            border-radius: 0;
+        }
+        [data-theme="weakside"] ::-webkit-scrollbar-thumb:hover {
+            background: #4f496b;
+        }
+
+        [data-theme="weakside"] body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            background: repeating-linear-gradient(to bottom, rgba(243, 241, 248, 0.02) 0 1px, transparent 1px 3px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            [data-theme="weakside"] body::after {
+                display: none;
+            }
         }
 
         /* ==========================================================
@@ -1285,6 +1545,150 @@
         .modal-buttons { display: flex; gap: 8px; margin-top: 20px; }
         .modal-buttons button { flex: 1; justify-content: center; }
 
+        /* MCP Server Status & Settings */
+        .mcp-status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #9ca3af;
+            margin-right: 4px;
+            flex-shrink: 0;
+        }
+        .mcp-status-dot.connected { background: #22c55e; box-shadow: 0 0 6px rgba(34, 197, 94, 0.7); }
+        .mcp-status-dot.connecting { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.6); }
+        .mcp-status-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            margin-bottom: 14px;
+            font-size: 0.82rem;
+        }
+        .mcp-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-weight: 600;
+        }
+        .mcp-meta-mono {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+        .mcp-snippet-box {
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 8px 10px;
+            font-family: var(--font-mono);
+            font-size: 0.73rem;
+            color: var(--text);
+            white-space: pre;
+            overflow-x: auto;
+            margin: 0;
+        }
+        .mcp-activity-list {
+            max-height: 140px;
+            overflow-y: auto;
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 6px 8px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .mcp-activity-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 2px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .mcp-activity-item:last-child { border-bottom: none; }
+        .mcp-activity-ok { color: #22c55e; }
+        .mcp-activity-err { color: #ff5c86; }
+        .mcp-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 12px;
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            margin-bottom: 14px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .mcp-toggle-label {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+        .mcp-toggle-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .mcp-toggle-state {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            min-width: 24px;
+            text-align: right;
+        }
+        .mcp-toggle-state.on { color: #22c55e; }
+        .mcp-switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 22px;
+        }
+        .mcp-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+            position: absolute;
+        }
+        .mcp-switch-slider {
+            position: absolute;
+            inset: 0;
+            background: var(--border-strong);
+            border-radius: 999px;
+            transition: background 0.18s ease;
+        }
+        .mcp-switch-slider::before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 3px;
+            top: 3px;
+            border-radius: 50%;
+            background: #ffffff;
+            transition: transform 0.18s ease;
+        }
+        .mcp-switch input:checked + .mcp-switch-slider {
+            background: #22c55e;
+        }
+        .mcp-switch input:checked + .mcp-switch-slider::before {
+            transform: translateX(18px);
+        }
+
         .shortcuts-table {
             width: 100%;
             border-collapse: collapse;
@@ -1444,8 +1848,9 @@
                 <div class="dropdown-row">
                     <label for="themeSelector">Theme:</label>
                     <select id="themeSelector" class="theme-select" title="Switch color theme">
+                        <option value="weakside" selected>◆ Weakside</option>
                         <option value="void">🌌 Void</option>
-                        <option value="light" selected>☀️ Light</option>
+                        <option value="light">☀️ Light</option>
                         <option value="amber">🔶 Amber</option>
                         <option value="matrix">💚 Matrix</option>
                         <option value="dark-studio">🎬 Dark-Studio</option>
@@ -1454,6 +1859,7 @@
                 <div class="dropdown-divider"></div>
                 <button class="dropdown-item" onclick="openShortcutsModal()">❓ Help & Shortcuts</button>
                 <button class="dropdown-item" id="feedbackMenuBtn" onclick="openFeedbackModal()">💬 Send Feedback</button>
+                <button class="dropdown-item" id="mcpMenuBtn" onclick="openMcpModal()"><span id="mcpStatusDot" class="mcp-status-dot"></span> MCP Server</button>
                 <a href="https://weaksideparadise.me" target="_blank" rel="noopener noreferrer" class="dropdown-item about-avatar-btn" title="Markus Meier — Developer & Portfolio (weaksideparadise.me)">
                     <img src="https://weaksideparadise.me/assets/char_highres.png" alt="Markus Meier" class="about-avatar" width="20" height="20" loading="lazy">
                     <span class="about-text">About Me ↗</span>
@@ -1623,6 +2029,63 @@
     </div>
 </div>
 
+<!-- MCP Server Bridge Modal -->
+<div id="mcpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mcpModalTitle">
+    <div class="modal-card" style="width: 500px; max-width: 94vw;">
+        <h3 id="mcpModalTitle">MCP Server (External Agents)</h3>
+        <div class="mcp-status-banner">
+            <span class="mcp-status-pill">
+                <span id="mcpModalStatusDot" class="mcp-status-dot"></span>
+                <span id="mcpModalStatusText">Disconnected</span>
+            </span>
+            <span class="mcp-meta-mono">
+                <span id="mcpModalEditorId">-</span> • <span id="mcpModalCallCount">0</span> calls
+            </span>
+        </div>
+        <label class="mcp-toggle-row" for="mcpEnabledToggle">
+            <span class="mcp-toggle-label">
+                <span>Enable MCP Server Bridge</span>
+                <span class="mcp-meta-mono">Auto-connects this tab to the local MCP server</span>
+            </span>
+            <span class="mcp-toggle-right">
+                <span id="mcpToggleStateLabel" class="mcp-toggle-state">OFF</span>
+                <span class="mcp-switch">
+                    <input type="checkbox" id="mcpEnabledToggle">
+                    <span class="mcp-switch-slider"></span>
+                </span>
+            </span>
+        </label>
+        <div style="display: flex; gap: 10px;">
+            <div class="modal-row" style="flex: 1;">
+                <label for="mcpPortInput">Port</label>
+                <input type="number" id="mcpPortInput" min="1" max="65535" value="3061">
+            </div>
+            <div class="modal-row" style="flex: 2;">
+                <label for="mcpTokenInput">Shared Token (optional)</label>
+                <input type="password" id="mcpTokenInput" placeholder="Leave blank unless MCP_TOKEN is set">
+            </div>
+        </div>
+        <div class="modal-row">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <label style="margin: 0;">MCP Client Config</label>
+                <button type="button" class="secondary" style="padding: 2px 8px; font-size: 0.72rem;" onclick="copyMcpConfigSnippet()">Copy JSON</button>
+            </div>
+            <pre id="mcpConfigSnippet" class="mcp-snippet-box"></pre>
+        </div>
+        <div class="modal-row" style="margin-bottom: 6px;">
+            <label>Recent External Tool Activity</label>
+            <div id="mcpActivityList" class="mcp-activity-list">
+                <span class="mcp-meta-mono">No external tool calls yet.</span>
+            </div>
+        </div>
+        <div id="mcpModalHint" class="mcp-meta-mono" style="margin-bottom: 8px;">Run <code>npm run mcp</code> locally to start the IGEV MCP server.</div>
+        <div class="modal-buttons">
+            <button type="button" class="primary-btn" onclick="saveMcpSettingsAndReconnect()">Save &amp; Reconnect</button>
+            <button type="button" class="secondary" onclick="closeMcpModal()">Close</button>
+        </div>
+    </div>
+</div>
+
 <script>
     let isExpandingTimeline = false;
     let todayMarkerId = null;
@@ -1632,6 +2095,7 @@
     // THEME MANAGEMENT
     // ===================================================================
     const THEME_DEFAULTS = {
+        weakside:      { task: '#3b82f6', project: '#34d399', milestone: '#f28c18', link: '#9d6bff', text: '#f3f1f8' },
         void:          { task: '#4fe3d2', project: '#7bf0a4', milestone: '#ff5c86', link: '#ffb648', text: '#ffffff' },
         light:         { task: '#0284c7', project: '#16a34a', milestone: '#e11d48', link: '#ea580c', text: '#ffffff' },
         amber:         { task: '#ffaa00', project: '#ffee88', milestone: '#ff6600', link: '#ffdd00', text: '#000000' },
@@ -1640,15 +2104,15 @@
     };
 
     function getCurrentTheme() {
-        return document.documentElement.getAttribute('data-theme') || 'light';
+        return document.documentElement.getAttribute('data-theme') || 'weakside';
     }
     function getThemeColor(key) {
         const t = getCurrentTheme();
-        return (THEME_DEFAULTS[t] && THEME_DEFAULTS[t][key]) || THEME_DEFAULTS.light[key] || THEME_DEFAULTS.void[key];
+        return (THEME_DEFAULTS[t] && THEME_DEFAULTS[t][key]) || THEME_DEFAULTS.weakside[key] || THEME_DEFAULTS.void[key];
     }
 
     function setTheme(name) {
-        if (!THEME_DEFAULTS[name]) name = 'light';
+        if (!THEME_DEFAULTS[name]) name = 'weakside';
         document.documentElement.setAttribute('data-theme', name);
         try { localStorage.setItem('igev_theme', name); } catch(e) {}
         const sel = document.getElementById('themeSelector');
@@ -1868,7 +2332,7 @@
             localStorage.removeItem(STORAGE_KEY);
             localStorage.removeItem('igev_theme');
         } catch (e) {}
-        setTheme('light');
+        setTheme('weakside');
 
         initTimelineDateRange(new Date());
         gantt.render();
@@ -4307,6 +4771,1034 @@
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') saveStateToStorage(false);
     });
+
+    // ===================================================================
+    // MCP HOST BRIDGE (EXTERNAL AGENT CONTROL OVER WEBSOCKET)
+    // ===================================================================
+    const MCP_CONFIG_KEY = 'igev_mcp_config_v1';
+    const MCP_EDITOR_ID_KEY = 'igev.mcp.editorId.v1';
+    const MCP_DEFAULT_PORT = 3061;
+    const MCP_CONNECT_TIMEOUT_MS = 2500;
+    const MCP_MAX_ROUNDS = 5;
+    const MCP_MAX_BACKOFF_MS = 30000;
+    const MCP_ACTIVITY_CAP = 10;
+
+    function isLocalMcpOrigin() {
+        if (window.location.protocol === 'file:') return true;
+        const h = window.location.hostname;
+        return h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0' || h === '[::1]';
+    }
+
+    function loadMcpConfig() {
+        const defEnabled = isLocalMcpOrigin();
+        try {
+            const raw = localStorage.getItem(MCP_CONFIG_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                const port = Number(parsed.port);
+                return {
+                    enabled: parsed.enabled !== undefined ? !!parsed.enabled : defEnabled,
+                    port: Number.isInteger(port) && port >= 1 && port <= 65535 ? port : MCP_DEFAULT_PORT,
+                    token: typeof parsed.token === 'string' ? parsed.token : ''
+                };
+            }
+        } catch (e) {}
+        return { enabled: defEnabled, port: MCP_DEFAULT_PORT, token: '' };
+    }
+
+    function saveMcpConfig(cfg) {
+        try {
+            localStorage.setItem(MCP_CONFIG_KEY, JSON.stringify(cfg));
+        } catch (e) {}
+    }
+
+    function getMcpEditorId() {
+        try {
+            const existing = sessionStorage.getItem(MCP_EDITOR_ID_KEY);
+            if (existing && existing.trim()) return existing.trim().slice(0, 64);
+            const raw = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+                ? crypto.randomUUID().slice(0, 12)
+                : (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8));
+            const id = 'igev-' + raw;
+            sessionStorage.setItem(MCP_EDITOR_ID_KEY, id);
+            return id;
+        } catch (e) {
+            return 'igev-' + Date.now().toString(36);
+        }
+    }
+
+    function buildMcpEditorCatalog() {
+        const t = (name, description, properties = {}, required = []) => ({
+            name,
+            description,
+            inputSchema: { type: 'object', properties, required }
+        });
+        const TASK_ID = { type: ['string', 'number'], description: 'Task ID from list_tasks' };
+        const LINK_TYPE = { type: 'string', enum: ['0', '1', '2', '3', 'FS', 'SS', 'FF', 'SF'], description: 'Dependency type: 0/FS, 1/SS, 2/FF, 3/SF' };
+        return [
+            t('get_project_state', 'Get a compact summary of the open IGEV project: taskCount, linkCount, zoomLevel, pxPerDay, theme, locked, snapEnabled, showGrid, search, and undo/redo availability.'),
+            t('list_tasks', 'List all tasks in the Gantt chart (optionally filtered by parentId, type, or text search).', {
+                parentId: { type: ['string', 'number'] },
+                type: { type: 'string', enum: ['task', 'project', 'milestone'] },
+                search: { type: 'string' }
+            }),
+            t('get_task', 'Get full details of a single task by ID, including its children and dependency links.', { id: TASK_ID }, ['id']),
+            t('list_links', 'List all dependency links with human-readable type labels (FS, SS, FF, SF), source, target, and color.'),
+            t('create_task', 'Create a new task, summary project, or milestone diamond.', {
+                text: { type: 'string' },
+                start_date: { type: 'string' },
+                end_date: { type: 'string' },
+                duration: { type: 'number' },
+                progress: { type: 'number' },
+                type: { type: 'string', enum: ['task', 'project', 'milestone'] },
+                parent: { type: ['string', 'number'] },
+                color: { type: 'string' },
+                textColor: { type: 'string' },
+                open: { type: 'boolean' },
+                index: { type: 'number' }
+            }),
+            t('update_task', 'Update fields on an existing task.', {
+                id: TASK_ID,
+                text: { type: 'string' },
+                start_date: { type: 'string' },
+                end_date: { type: 'string' },
+                duration: { type: 'number' },
+                progress: { type: 'number' },
+                type: { type: 'string', enum: ['task', 'project', 'milestone'] },
+                parent: { type: ['string', 'number'] },
+                color: { type: 'string' },
+                textColor: { type: 'string' },
+                open: { type: 'boolean' }
+            }, ['id']),
+            t('delete_task', 'Delete a task (and its subtasks/links) from the Gantt chart.', { id: TASK_ID }, ['id']),
+            t('move_task', 'Reorder or reparent a task within the tree.', {
+                id: TASK_ID,
+                index: { type: 'number' },
+                targetParent: { type: ['string', 'number'] }
+            }, ['id']),
+            t('shift_task', 'Shift a task by a number of days (positive or negative), optionally including descendants.', {
+                id: TASK_ID,
+                days: { type: 'number' },
+                includeChildren: { type: 'boolean' }
+            }, ['id', 'days']),
+            t('batch_apply', 'Execute multiple task and link operations atomically. Supports ref IDs for created tasks.', {
+                tasks: { type: 'array', items: { type: 'object' } },
+                links: { type: 'array', items: { type: 'object' } }
+            }),
+            t('create_link', 'Create a dependency link between two tasks (0/FS, 1/SS, 2/FF, 3/SF).', {
+                source: { type: ['string', 'number'] },
+                target: { type: ['string', 'number'] },
+                type: LINK_TYPE,
+                color: { type: 'string' }
+            }, ['source', 'target']),
+            t('update_link', 'Update an existing dependency link type or color.', {
+                id: { type: ['string', 'number'] },
+                type: LINK_TYPE,
+                color: { type: 'string' }
+            }, ['id']),
+            t('delete_link', 'Delete a dependency link by ID.', { id: { type: ['string', 'number'] } }, ['id']),
+            t('export_json', 'Export the current project as standard IGEV JSON ({ data, links }).'),
+            t('import_json', 'Load a Gantt JSON payload into the editor.', {
+                data: { type: ['object', 'array'] },
+                replace: { type: 'boolean' }
+            }, ['data']),
+            t('export_csv', 'Export the current tasks as CSV text without triggering a download.'),
+            t('load_sample_project', 'Load the built-in Sample Project.'),
+            t('clear_project', 'Clear all tasks and links from the canvas. Requires confirm: true.', { confirm: { type: 'boolean' } }, ['confirm']),
+            t('undo', 'Undo the last workspace change.'),
+            t('redo', 'Redo a previously undone workspace change.'),
+            t('set_zoom', 'Set the timeline zoom by discrete level name or continuous pxPerDay.', {
+                level: { type: 'string', enum: ['decade', 'multi-year', 'year', 'quarter', 'month', 'week', 'day', '6-hour', 'hour', '15-min', '5-min', 'minute'] },
+                pxPerDay: { type: 'number' },
+                centerDate: { type: 'string' }
+            }),
+            t('jump_to_today', 'Center the timeline viewport on Today.'),
+            t('jump_to_task', 'Scroll the viewport to bring a specific task into view.', { id: TASK_ID }, ['id']),
+            t('scroll_to_date', 'Scroll the timeline viewport to a specific date.', { date: { type: 'string' } }, ['date']),
+            t('set_search', 'Set or clear the live task search filter.', { query: { type: 'string' } }, ['query']),
+            t('set_theme', 'Switch the editor color theme.', { theme: { type: 'string', enum: ['light', 'void', 'amber', 'matrix', 'dark-studio'] } }, ['theme']),
+            t('set_lock', 'Enable or disable Read-Only Presentation Lock mode.', { locked: { type: 'boolean' } }),
+            t('set_snap', 'Enable or disable timeline grid snapping (magnetism).', { enabled: { type: 'boolean' } }),
+            t('set_grid', 'Show or hide the left task tree panel.', { visible: { type: 'boolean' } })
+        ];
+    }
+
+    function parseMcpDate(val) {
+        if (val instanceof Date) {
+            if (isNaN(val.getTime())) throw new Error('Invalid date');
+            return new Date(val.getTime());
+        }
+        if (typeof val === 'string') {
+            const trimmed = val.trim();
+            const ymd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+            if (ymd) {
+                return new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]), 0, 0, 0, 0);
+            }
+            const parsed = new Date(trimmed);
+            if (isNaN(parsed.getTime())) throw new Error('Invalid date: ' + val);
+            return parsed;
+        }
+        if (typeof val === 'number' && isFinite(val)) {
+            return new Date(val);
+        }
+        throw new Error('Invalid date value');
+    }
+
+    function formatMcpDate(d) {
+        if (!(d instanceof Date) || isNaN(d.getTime())) return null;
+        return d.toISOString();
+    }
+
+    function normalizeLinkType(t) {
+        if (t === undefined || t === null || t === '') return '0';
+        const s = String(t).trim().toUpperCase();
+        if (s === '0' || s === 'FS') return '0';
+        if (s === '1' || s === 'SS') return '1';
+        if (s === '2' || s === 'FF') return '2';
+        if (s === '3' || s === 'SF') return '3';
+        throw new Error('Invalid link type "' + t + '". Expected 0/FS, 1/SS, 2/FF, or 3/SF.');
+    }
+
+    function linkTypeLabel(t) {
+        const norm = String(t ?? '0');
+        if (norm === '1') return 'SS';
+        if (norm === '2') return 'FF';
+        if (norm === '3') return 'SF';
+        return 'FS';
+    }
+
+    function serializeMcpTask(t) {
+        const lvl = (typeof gantt.calculateTaskLevel === 'function') ? gantt.calculateTaskLevel(t) : 0;
+        return {
+            id: t.id,
+            text: t.text || '',
+            type: t.type || 'task',
+            start_date: formatMcpDate(t.start_date),
+            end_date: formatMcpDate(t.end_date),
+            duration: Number(t.duration ?? 0),
+            progress: Number(t.progress ?? 0),
+            parent: t.parent ?? 0,
+            color: t.color || getThemeColor(t.type || 'task'),
+            textColor: t.textColor || getThemeColor('text'),
+            open: t.open !== undefined ? !!t.open : true,
+            level: lvl
+        };
+    }
+
+    function serializeMcpLink(l) {
+        return {
+            id: l.id,
+            source: l.source,
+            target: l.target,
+            type: String(l.type ?? '0'),
+            typeLabel: linkTypeLabel(l.type),
+            color: l.color || getThemeColor('link')
+        };
+    }
+
+    function ensureUnlocked(args) {
+        if (isLocked && !(args && args.force)) {
+            throw new Error('Workspace is locked (read-only). Call set_lock({ locked: false }) first.');
+        }
+    }
+
+    function refreshWorkspaceAfterMcpMutation() {
+        rebuildAllLinkStyles();
+        gantt.render();
+        renderFullGridLines();
+        updateTodayMarker();
+        updateEmptyState();
+        recordHistory();
+        scheduleSave();
+    }
+
+    function getMcpProjectStatePayload() {
+        const lvl = zoomLevels[currentZoomIndex] || zoomLevels[4];
+        const s = (typeof gantt.getScrollState === 'function') ? gantt.getScrollState() : { x: 0, y: 0 };
+        const tasks = [];
+        gantt.eachTask((t) => tasks.push(t));
+        const links = (typeof gantt.getLinks === 'function') ? gantt.getLinks() : [];
+        return {
+            taskCount: tasks.length,
+            linkCount: links.length,
+            zoomLevel: lvl.name,
+            zoomIndex: currentZoomIndex,
+            pxPerDay: Number(currentPxPerDay.toFixed(4)),
+            theme: getCurrentTheme(),
+            locked: !!isLocked,
+            snapEnabled: !!snapEnabled,
+            showGrid: !!gantt.config.show_grid,
+            search: currentSearch || '',
+            canUndo: historyPointer > 0,
+            canRedo: historyPointer < historyStack.length - 1,
+            scrollX: s.x || 0,
+            scrollY: s.y || 0
+        };
+    }
+
+    function applyTaskCreateFields(fields, refMap) {
+        let parentId = fields.parent ?? 0;
+        if (typeof parentId === 'string' && refMap && refMap.has(parentId)) {
+            parentId = refMap.get(parentId);
+        }
+        const elemType = fields.type || ((fields.duration === 0) ? 'milestone' : 'task');
+        const startDate = fields.start_date !== undefined ? parseMcpDate(fields.start_date) : new Date();
+        let duration = fields.duration !== undefined ? Number(fields.duration) : (elemType === 'milestone' ? 0 : 3);
+        if (elemType === 'milestone') duration = 0;
+
+        let endDate = null;
+        if (fields.end_date !== undefined && elemType !== 'milestone') {
+            endDate = parseMcpDate(fields.end_date);
+            if (fields.duration === undefined && typeof gantt.calculateDuration === 'function') {
+                duration = Math.max(1, gantt.calculateDuration({ start_date: startDate, end_date: endDate }));
+            }
+        }
+
+        let prog = fields.progress !== undefined ? Number(fields.progress) : 0;
+        if (prog > 1) prog = prog / 100;
+        prog = Math.max(0, Math.min(1, isFinite(prog) ? prog : 0));
+
+        const newTask = {
+            id: fields.id !== undefined ? fields.id : gantt.uid(),
+            text: typeof fields.text === 'string' && fields.text.trim() ? fields.text : 'New Task',
+            start_date: startDate,
+            duration: duration,
+            progress: prog,
+            type: elemType,
+            parent: parentId || 0,
+            open: fields.open !== undefined ? !!fields.open : true,
+            color: fields.color || getThemeColor(elemType),
+            textColor: fields.textColor || getThemeColor('text')
+        };
+        if (endDate) newTask.end_date = endDate;
+
+        const createdId = gantt.addTask(newTask, newTask.parent, fields.index);
+        const taskObj = gantt.getTask(createdId);
+        if (taskObj && typeof gantt.calculateEndDate === 'function' && !endDate) {
+            taskObj.end_date = gantt.calculateEndDate(taskObj);
+            gantt.updateTask(createdId);
+        }
+        if (fields.ref && refMap) {
+            refMap.set(String(fields.ref), createdId);
+        }
+        return gantt.getTask(createdId);
+    }
+
+    function applyTaskUpdateFields(fields, refMap) {
+        let id = fields.id;
+        if (typeof id === 'string' && refMap && refMap.has(id)) id = refMap.get(id);
+        if (id === undefined || id === null || !gantt.isTaskExists(id)) {
+            throw new Error('Task not found: ' + fields.id);
+        }
+        const task = gantt.getTask(id);
+        if (fields.text !== undefined) task.text = String(fields.text);
+        if (fields.type !== undefined) task.type = fields.type;
+        if (fields.start_date !== undefined) task.start_date = parseMcpDate(fields.start_date);
+        if (fields.duration !== undefined) {
+            task.duration = task.type === 'milestone' ? 0 : Math.max(0, Number(fields.duration));
+        }
+        if (fields.end_date !== undefined && task.type !== 'milestone') {
+            task.end_date = parseMcpDate(fields.end_date);
+            if (fields.duration === undefined && typeof gantt.calculateDuration === 'function') {
+                task.duration = Math.max(0, gantt.calculateDuration({ start_date: task.start_date, end_date: task.end_date }));
+            }
+        } else if ((fields.start_date !== undefined || fields.duration !== undefined || fields.type !== undefined) && typeof gantt.calculateEndDate === 'function') {
+            if (task.type === 'milestone') task.duration = 0;
+            task.end_date = gantt.calculateEndDate(task);
+        }
+        if (fields.progress !== undefined) {
+            let p = Number(fields.progress);
+            if (p > 1) p = p / 100;
+            task.progress = Math.max(0, Math.min(1, isFinite(p) ? p : 0));
+        }
+        if (fields.parent !== undefined) {
+            let pId = fields.parent;
+            if (typeof pId === 'string' && refMap && refMap.has(pId)) pId = refMap.get(pId);
+            task.parent = pId || 0;
+        }
+        if (fields.color !== undefined) task.color = fields.color;
+        if (fields.textColor !== undefined) task.textColor = fields.textColor;
+        if (fields.open !== undefined) task.open = !!fields.open;
+        gantt.updateTask(id);
+        return gantt.getTask(id);
+    }
+
+    function runIgevMcpTool(name, rawArgs) {
+        const args = (rawArgs && typeof rawArgs === 'object') ? rawArgs : {};
+
+        switch (name) {
+            case 'get_project_state':
+                return getMcpProjectStatePayload();
+
+            case 'list_tasks': {
+                const filterParent = args.parentId !== undefined ? String(args.parentId) : null;
+                const filterType = args.type ? String(args.type) : null;
+                const filterSearch = typeof args.search === 'string' && args.search.trim() ? args.search.trim().toLowerCase() : null;
+                const out = [];
+                gantt.eachTask((t) => {
+                    if (filterParent !== null && String(t.parent ?? 0) !== filterParent) return;
+                    if (filterType && (t.type || 'task') !== filterType) return;
+                    if (filterSearch && !(t.text || '').toLowerCase().includes(filterSearch)) return;
+                    out.push(serializeMcpTask(t));
+                });
+                return { count: out.length, tasks: out };
+            }
+
+            case 'get_task': {
+                if (!gantt.isTaskExists(args.id)) throw new Error('Task not found: ' + args.id);
+                const task = gantt.getTask(args.id);
+                const children = (typeof gantt.getChildren === 'function') ? gantt.getChildren(task.id) : [];
+                const allLinks = (typeof gantt.getLinks === 'function') ? gantt.getLinks() : [];
+                const incoming = allLinks.filter((l) => String(l.target) === String(task.id)).map(serializeMcpLink);
+                const outgoing = allLinks.filter((l) => String(l.source) === String(task.id)).map(serializeMcpLink);
+                return {
+                    task: serializeMcpTask(task),
+                    children,
+                    incomingLinks: incoming,
+                    outgoingLinks: outgoing
+                };
+            }
+
+            case 'list_links': {
+                const links = (typeof gantt.getLinks === 'function') ? gantt.getLinks().map(serializeMcpLink) : [];
+                return { count: links.length, links };
+            }
+
+            case 'create_task': {
+                ensureUnlocked(args);
+                const created = applyTaskCreateFields(args, null);
+                refreshWorkspaceAfterMcpMutation();
+                return { ok: true, task: serializeMcpTask(created) };
+            }
+
+            case 'update_task': {
+                ensureUnlocked(args);
+                const updated = applyTaskUpdateFields(args, null);
+                refreshWorkspaceAfterMcpMutation();
+                return { ok: true, task: serializeMcpTask(updated) };
+            }
+
+            case 'delete_task': {
+                ensureUnlocked(args);
+                if (!gantt.isTaskExists(args.id)) throw new Error('Task not found: ' + args.id);
+                gantt.deleteTask(args.id);
+                refreshWorkspaceAfterMcpMutation();
+                return { ok: true, deletedId: args.id };
+            }
+
+            case 'move_task': {
+                ensureUnlocked(args);
+                if (!gantt.isTaskExists(args.id)) throw new Error('Task not found: ' + args.id);
+                const targetParent = args.targetParent !== undefined ? args.targetParent : gantt.getTask(args.id).parent;
+                const idx = args.index !== undefined ? Number(args.index) : gantt.getTaskIndex(args.id);
+                gantt.moveTask(args.id, idx, targetParent || 0);
+                refreshWorkspaceAfterMcpMutation();
+                return { ok: true, task: serializeMcpTask(gantt.getTask(args.id)) };
+            }
+
+            case 'shift_task': {
+                ensureUnlocked(args);
+                if (!gantt.isTaskExists(args.id)) throw new Error('Task not found: ' + args.id);
+                const days = Number(args.days);
+                if (!isFinite(days)) throw new Error('days must be a finite number');
+                const shiftOne = (tid) => {
+                    const tk = gantt.getTask(tid);
+                    tk.start_date = gantt.date.add(tk.start_date, days, 'day');
+                    if (tk.end_date) tk.end_date = gantt.date.add(tk.end_date, days, 'day');
+                    gantt.updateTask(tid);
+                };
+                const shifted = [args.id];
+                shiftOne(args.id);
+                if (args.includeChildren && typeof gantt.eachTask === 'function') {
+                    gantt.eachTask((child) => {
+                        shiftOne(child.id);
+                        shifted.push(child.id);
+                    }, args.id);
+                }
+                refreshWorkspaceAfterMcpMutation();
+                return { ok: true, shiftedIds: shifted, days };
+            }
+
+            case 'batch_apply': {
+                ensureUnlocked(args);
+                const refMap = new Map();
+                const createdTasks = [];
+                const updatedTasks = [];
+                const deletedTaskIds = [];
+                const createdLinks = [];
+                const updatedLinks = [];
+                const deletedLinkIds = [];
+
+                const taskOps = Array.isArray(args.tasks) ? args.tasks : [];
+                const linkOps = Array.isArray(args.links) ? args.links : [];
+
+                gantt.batchUpdate(() => {
+                    for (const op of taskOps) {
+                        const kind = String(op.op || 'create').toLowerCase();
+                        if (kind === 'create') {
+                            const tk = applyTaskCreateFields(op, refMap);
+                            createdTasks.push(serializeMcpTask(tk));
+                        } else if (kind === 'update') {
+                            const tk = applyTaskUpdateFields(op, refMap);
+                            updatedTasks.push(serializeMcpTask(tk));
+                        } else if (kind === 'delete') {
+                            let tid = op.id;
+                            if (typeof tid === 'string' && refMap.has(tid)) tid = refMap.get(tid);
+                            if (gantt.isTaskExists(tid)) {
+                                gantt.deleteTask(tid);
+                                deletedTaskIds.push(tid);
+                            }
+                        } else {
+                            throw new Error('Unknown task op: ' + op.op);
+                        }
+                    }
+
+                    for (const lop of linkOps) {
+                        const kind = String(lop.op || 'create').toLowerCase();
+                        if (kind === 'create') {
+                            let src = lop.source;
+                            let tgt = lop.target;
+                            if (typeof src === 'string' && refMap.has(src)) src = refMap.get(src);
+                            if (typeof tgt === 'string' && refMap.has(tgt)) tgt = refMap.get(tgt);
+                            if (!gantt.isTaskExists(src) || !gantt.isTaskExists(tgt)) {
+                                throw new Error('Link endpoints must exist (source=' + src + ', target=' + tgt + ')');
+                            }
+                            const lid = gantt.addLink({
+                                id: lop.id !== undefined ? lop.id : gantt.uid(),
+                                source: src,
+                                target: tgt,
+                                type: normalizeLinkType(lop.type),
+                                color: lop.color || getThemeColor('link')
+                            });
+                            createdLinks.push(serializeMcpLink(gantt.getLink(lid)));
+                        } else if (kind === 'update') {
+                            if (!gantt.isLinkExists(lop.id)) throw new Error('Link not found: ' + lop.id);
+                            const lk = gantt.getLink(lop.id);
+                            if (lop.type !== undefined) lk.type = normalizeLinkType(lop.type);
+                            if (lop.color !== undefined) lk.color = lop.color;
+                            gantt.updateLink(lop.id);
+                            updatedLinks.push(serializeMcpLink(gantt.getLink(lop.id)));
+                        } else if (kind === 'delete') {
+                            if (gantt.isLinkExists(lop.id)) {
+                                gantt.deleteLink(lop.id);
+                                deletedLinkIds.push(lop.id);
+                            }
+                        } else {
+                            throw new Error('Unknown link op: ' + lop.op);
+                        }
+                    }
+                });
+
+                refreshWorkspaceAfterMcpMutation();
+                return {
+                    ok: true,
+                    refs: Object.fromEntries(refMap),
+                    createdTasks,
+                    updatedTasks,
+                    deletedTaskIds,
+                    createdLinks,
+                    updatedLinks,
+                    deletedLinkIds
+                };
+            }
+
+            case 'create_link': {
+                ensureUnlocked(args);
+                if (!gantt.isTaskExists(args.source)) throw new Error('Source task not found: ' + args.source);
+                if (!gantt.isTaskExists(args.target)) throw new Error('Target task not found: ' + args.target);
+                const lid = gantt.addLink({
+                    id: gantt.uid(),
+                    source: args.source,
+                    target: args.target,
+                    type: normalizeLinkType(args.type),
+                    color: args.color || getThemeColor('link')
+                });
+                refreshWorkspaceAfterMcpMutation();
+                return { ok: true, link: serializeMcpLink(gantt.getLink(lid)) };
+            }
+
+            case 'update_link': {
+                ensureUnlocked(args);
+                if (!gantt.isLinkExists(args.id)) throw new Error('Link not found: ' + args.id);
+                const lk = gantt.getLink(args.id);
+                if (args.type !== undefined) lk.type = normalizeLinkType(args.type);
+                if (args.color !== undefined) lk.color = args.color;
+                gantt.updateLink(args.id);
+                refreshWorkspaceAfterMcpMutation();
+                return { ok: true, link: serializeMcpLink(gantt.getLink(args.id)) };
+            }
+
+            case 'delete_link': {
+                ensureUnlocked(args);
+                if (!gantt.isLinkExists(args.id)) throw new Error('Link not found: ' + args.id);
+                gantt.deleteLink(args.id);
+                refreshWorkspaceAfterMcpMutation();
+                return { ok: true, deletedId: args.id };
+            }
+
+            case 'export_json':
+                return gantt.serialize();
+
+            case 'import_json': {
+                ensureUnlocked(args);
+                const replace = args.replace !== false;
+                const payload = typeof args.data === 'string' ? JSON.parse(args.data) : args.data;
+                if (!payload || typeof payload !== 'object') throw new Error('Invalid JSON payload');
+                const parsed = processGanttData(payload);
+                if (replace) gantt.clearAll();
+                initTimelineDateRange(new Date());
+                gantt.parse(parsed);
+                refreshWorkspaceAfterMcpMutation();
+                return getMcpProjectStatePayload();
+            }
+
+            case 'export_csv': {
+                const tasks = gantt.getTaskByTime();
+                const dateToStr = gantt.date.date_to_str('%Y-%m-%d');
+                let csv = 'ID,Name,Type,Start Date,End Date,Duration (Days),Progress (%),Parent ID\n';
+                tasks.forEach((t) => {
+                    const row = [
+                        t.id,
+                        '"' + (t.text || '').replace(/"/g, '""') + '"',
+                        t.type || 'task',
+                        dateToStr(t.start_date),
+                        dateToStr(t.end_date),
+                        t.duration || 0,
+                        Math.round((t.progress || 0) * 100),
+                        t.parent || 0
+                    ];
+                    csv += row.join(',') + '\n';
+                });
+                return { rowCount: tasks.length, csv };
+            }
+
+            case 'load_sample_project': {
+                ensureUnlocked(args);
+                loadSampleProject();
+                return getMcpProjectStatePayload();
+            }
+
+            case 'clear_project': {
+                ensureUnlocked(args);
+                if (args.confirm !== true) throw new Error('clear_project requires confirm: true');
+                gantt.clearAll();
+                refreshWorkspaceAfterMcpMutation();
+                return getMcpProjectStatePayload();
+            }
+
+            case 'undo': {
+                ensureUnlocked(args);
+                undo();
+                return getMcpProjectStatePayload();
+            }
+
+            case 'redo': {
+                ensureUnlocked(args);
+                redo();
+                return getMcpProjectStatePayload();
+            }
+
+            case 'set_zoom': {
+                let targetPx = currentPxPerDay;
+                if (typeof args.pxPerDay === 'number' && isFinite(args.pxPerDay) && args.pxPerDay > 0) {
+                    targetPx = args.pxPerDay;
+                } else if (typeof args.level === 'string') {
+                    const found = zoomLevels.find((lvl) => lvl.name === args.level.trim().toLowerCase());
+                    if (!found) throw new Error('Unknown zoom level: ' + args.level);
+                    targetPx = found.min_column_width / found.unitDays;
+                } else {
+                    throw new Error('set_zoom requires either level or pxPerDay');
+                }
+                const taskRect = gantt.$task.getBoundingClientRect();
+                const midX = taskRect.left + taskRect.width / 2;
+                const midY = taskRect.top + (gantt.config.scale_height || 50) + Math.max(0, (taskRect.height - (gantt.config.scale_height || 50)) / 2);
+                const anchor = args.centerDate ? parseMcpDate(args.centerDate) : null;
+                applyContinuousZoom(targetPx, midX, midY, false, anchor);
+                return getMcpProjectStatePayload();
+            }
+
+            case 'jump_to_today':
+                showToday();
+                return getMcpProjectStatePayload();
+
+            case 'jump_to_task':
+                if (!gantt.isTaskExists(args.id)) throw new Error('Task not found: ' + args.id);
+                jumpToTask(args.id);
+                return getMcpProjectStatePayload();
+
+            case 'scroll_to_date': {
+                const target = parseMcpDate(args.date);
+                const state = gantt.getState();
+                const minDate = gantt.config.start_date || state.min_date;
+                const maxDate = gantt.config.end_date || state.max_date;
+                if (!minDate || !maxDate || target <= minDate || target >= maxDate) {
+                    initTimelineDateRange(target);
+                    isExpandingTimeline = true;
+                    gantt.render();
+                    renderFullGridLines();
+                    updateTodayMarker();
+                    setTimeout(() => { isExpandingTimeline = false; }, 80);
+                }
+                const posX = gantt.posFromDate(target);
+                const w = gantt.$task ? gantt.$task.getBoundingClientRect().width : 800;
+                gantt.scrollTo(Math.max(0, posX - w / 3), gantt.getScrollState().y);
+                return getMcpProjectStatePayload();
+            }
+
+            case 'set_search': {
+                const q = String(args.query ?? '');
+                if (searchInput) searchInput.value = q;
+                applySearch(q);
+                return getMcpProjectStatePayload();
+            }
+
+            case 'set_theme': {
+                const themeName = String(args.theme || '').trim();
+                if (!THEME_DEFAULTS[themeName]) {
+                    throw new Error('Unknown theme "' + themeName + '". Available: ' + Object.keys(THEME_DEFAULTS).join(', '));
+                }
+                setTheme(themeName);
+                scheduleSave();
+                return getMcpProjectStatePayload();
+            }
+
+            case 'set_lock': {
+                const target = args.locked === undefined ? undefined : !!args.locked;
+                toggleLock(target);
+                return getMcpProjectStatePayload();
+            }
+
+            case 'set_snap': {
+                const target = args.enabled === undefined ? undefined : !!args.enabled;
+                toggleMagnetism(target);
+                return getMcpProjectStatePayload();
+            }
+
+            case 'set_grid': {
+                const target = args.visible === undefined ? undefined : !!args.visible;
+                toggleGrid(null, target);
+                return getMcpProjectStatePayload();
+            }
+
+            default:
+                throw new Error('Unknown MCP tool: ' + name);
+        }
+    }
+
+    const mcpBridge = {
+        ws: null,
+        status: 'disconnected',
+        editorId: getMcpEditorId(),
+        calls: 0,
+        activity: [],
+        round: 0,
+        backoff: 1000,
+        reconnectTimer: null,
+        connectTimer: null,
+        attemptToken: 0,
+        statusTimer: null
+    };
+
+    function updateMcpToggleLabel(enabled) {
+        const lbl = document.getElementById('mcpToggleStateLabel');
+        if (!lbl) return;
+        lbl.textContent = enabled ? 'ON' : 'OFF';
+        lbl.classList.toggle('on', !!enabled);
+    }
+
+    function updateMcpStatusUI() {
+        const dot = document.getElementById('mcpStatusDot');
+        const mDot = document.getElementById('mcpModalStatusDot');
+        const mText = document.getElementById('mcpModalStatusText');
+        const mId = document.getElementById('mcpModalEditorId');
+        const mCalls = document.getElementById('mcpModalCallCount');
+        const mAct = document.getElementById('mcpActivityList');
+
+        const cls = mcpBridge.status === 'connected' ? 'connected' : (mcpBridge.status === 'connecting' ? 'connecting' : '');
+        [dot, mDot].forEach((el) => {
+            if (!el) return;
+            el.classList.remove('connected', 'connecting');
+            if (cls) el.classList.add(cls);
+        });
+        if (mText) {
+            mText.textContent = mcpBridge.status === 'connected'
+                ? 'Connected'
+                : (mcpBridge.status === 'connecting' ? 'Connecting…' : 'Disconnected');
+        }
+        if (mId) mId.textContent = mcpBridge.editorId;
+        if (mCalls) mCalls.textContent = String(mcpBridge.calls);
+        if (mAct) {
+            if (mcpBridge.activity.length === 0) {
+                mAct.innerHTML = '<span class="mcp-meta-mono">No external tool calls yet.</span>';
+            } else {
+                mAct.innerHTML = mcpBridge.activity.map((item) => {
+                    const timeStr = new Date(item.t).toLocaleTimeString();
+                    const statusCls = item.ok ? 'mcp-activity-ok' : 'mcp-activity-err';
+                    const statusLbl = item.ok ? 'OK' : ('ERR: ' + (item.error || 'failed'));
+                    return '<div class="mcp-activity-item"><span>' + timeStr + ' · ' + item.name + '</span><span class="' + statusCls + '">' + statusLbl + '</span></div>';
+                }).join('');
+            }
+        }
+    }
+
+    function updateMcpConfigSnippet() {
+        const el = document.getElementById('mcpConfigSnippet');
+        if (!el) return;
+        const portInput = document.getElementById('mcpPortInput');
+        const tokenInput = document.getElementById('mcpTokenInput');
+        const cfg = loadMcpConfig();
+        const port = Number(portInput && portInput.value ? portInput.value : cfg.port) || MCP_DEFAULT_PORT;
+        const token = tokenInput ? tokenInput.value.trim() : cfg.token;
+        const serverObj = { url: 'http://127.0.0.1:' + port + '/mcp' };
+        if (token) serverObj.headers = { Authorization: 'Bearer ' + token };
+        el.textContent = JSON.stringify({ mcpServers: { igev: serverObj } }, null, 2);
+    }
+
+    function openMcpModal() {
+        closeAllDropdowns();
+        const cfg = loadMcpConfig();
+        const enabledEl = document.getElementById('mcpEnabledToggle');
+        const portEl = document.getElementById('mcpPortInput');
+        const tokenEl = document.getElementById('mcpTokenInput');
+        if (enabledEl) enabledEl.checked = cfg.enabled;
+        updateMcpToggleLabel(cfg.enabled);
+        if (portEl) portEl.value = String(cfg.port);
+        if (tokenEl) tokenEl.value = cfg.token || '';
+        updateMcpConfigSnippet();
+        updateMcpStatusUI();
+        document.getElementById('mcpModal').classList.add('show');
+    }
+
+    function closeMcpModal() {
+        document.getElementById('mcpModal').classList.remove('show');
+    }
+
+    function copyMcpConfigSnippet() {
+        const el = document.getElementById('mcpConfigSnippet');
+        if (!el || !navigator.clipboard) return;
+        navigator.clipboard.writeText(el.textContent).then(() => showToast('✓ MCP config copied')).catch(() => {});
+    }
+
+    function saveMcpSettingsAndReconnect() {
+        const enabledEl = document.getElementById('mcpEnabledToggle');
+        const portEl = document.getElementById('mcpPortInput');
+        const tokenEl = document.getElementById('mcpTokenInput');
+        const rawPort = Number(portEl ? portEl.value : MCP_DEFAULT_PORT);
+        const port = Number.isInteger(rawPort) && rawPort >= 1 && rawPort <= 65535 ? rawPort : MCP_DEFAULT_PORT;
+        const cfg = {
+            enabled: enabledEl ? !!enabledEl.checked : false,
+            port: port,
+            token: tokenEl ? tokenEl.value.trim() : ''
+        };
+        saveMcpConfig(cfg);
+        updateMcpConfigSnippet();
+        disconnectIgevMcp('user-config');
+        if (cfg.enabled) {
+            mcpBridge.round = 0;
+            mcpBridge.backoff = 1000;
+            connectIgevMcp();
+            showToast('🔌 Reconnecting MCP bridge…');
+        } else {
+            showToast('MCP bridge disabled');
+        }
+    }
+
+    function buildMcpStatusInfo() {
+        const lvl = zoomLevels[currentZoomIndex] || zoomLevels[4];
+        let taskCount = 0;
+        if (typeof gantt.eachTask === 'function') gantt.eachTask(() => { taskCount++; });
+        const linkCount = (typeof gantt.getLinks === 'function') ? gantt.getLinks().length : 0;
+        return {
+            app: 'igev',
+            version: '2.5',
+            editorId: mcpBridge.editorId,
+            taskCount: taskCount,
+            linkCount: linkCount,
+            zoomLevel: lvl.name,
+            pxPerDay: Number(currentPxPerDay.toFixed(4)),
+            theme: getCurrentTheme(),
+            locked: !!isLocked,
+            origin: window.location.origin
+        };
+    }
+
+    function sendMcpJson(obj) {
+        if (mcpBridge.ws && mcpBridge.ws.readyState === WebSocket.OPEN) {
+            try { mcpBridge.ws.send(JSON.stringify(obj)); } catch (e) {}
+        }
+    }
+
+    function scheduleMcpStatusUpdate() {
+        if (mcpBridge.status !== 'connected') return;
+        if (mcpBridge.statusTimer !== null) return;
+        mcpBridge.statusTimer = setTimeout(() => {
+            mcpBridge.statusTimer = null;
+            if (mcpBridge.status === 'connected') {
+                sendMcpJson({ type: 'status_update', info: buildMcpStatusInfo() });
+            }
+        }, 120);
+    }
+
+    function disconnectIgevMcp(reason) {
+        mcpBridge.attemptToken++;
+        if (mcpBridge.reconnectTimer !== null) {
+            clearTimeout(mcpBridge.reconnectTimer);
+            mcpBridge.reconnectTimer = null;
+        }
+        if (mcpBridge.connectTimer !== null) {
+            clearTimeout(mcpBridge.connectTimer);
+            mcpBridge.connectTimer = null;
+        }
+        if (mcpBridge.ws) {
+            if (reason) sendMcpJson({ type: 'disconnect_hint', reason });
+            try { mcpBridge.ws.close(1000, reason || 'disconnect'); } catch (e) {}
+            mcpBridge.ws = null;
+        }
+        mcpBridge.status = 'disconnected';
+        updateMcpStatusUI();
+    }
+
+    function scheduleMcpReconnect() {
+        const cfg = loadMcpConfig();
+        if (!cfg.enabled) return;
+        if (mcpBridge.round >= MCP_MAX_ROUNDS) return;
+        if (mcpBridge.reconnectTimer !== null) return;
+        const delay = Math.min(MCP_MAX_BACKOFF_MS, mcpBridge.backoff);
+        mcpBridge.backoff = Math.min(MCP_MAX_BACKOFF_MS, Math.round(mcpBridge.backoff * 1.8));
+        mcpBridge.round++;
+        mcpBridge.reconnectTimer = setTimeout(() => {
+            mcpBridge.reconnectTimer = null;
+            connectIgevMcp();
+        }, delay);
+    }
+
+    function connectIgevMcp() {
+        const cfg = loadMcpConfig();
+        if (!cfg.enabled || typeof WebSocket === 'undefined') return;
+        if (mcpBridge.ws && (mcpBridge.ws.readyState === WebSocket.OPEN || mcpBridge.ws.readyState === WebSocket.CONNECTING)) return;
+
+        const token = ++mcpBridge.attemptToken;
+        mcpBridge.status = 'connecting';
+        updateMcpStatusUI();
+
+        let url = 'ws://localhost:' + cfg.port + '/ws';
+        if (cfg.token) url += '?token=' + encodeURIComponent(cfg.token);
+
+        let ws;
+        try {
+            ws = new WebSocket(url);
+        } catch (e) {
+            mcpBridge.status = 'disconnected';
+            updateMcpStatusUI();
+            scheduleMcpReconnect();
+            return;
+        }
+        mcpBridge.ws = ws;
+
+        mcpBridge.connectTimer = setTimeout(() => {
+            mcpBridge.connectTimer = null;
+            if (token !== mcpBridge.attemptToken) return;
+            if (ws.readyState === WebSocket.CONNECTING) {
+                try { ws.close(); } catch (e) {}
+            }
+        }, MCP_CONNECT_TIMEOUT_MS);
+
+        ws.addEventListener('open', () => {
+            if (token !== mcpBridge.attemptToken) { try { ws.close(); } catch (e) {} return; }
+            if (mcpBridge.connectTimer !== null) { clearTimeout(mcpBridge.connectTimer); mcpBridge.connectTimer = null; }
+            mcpBridge.status = 'connected';
+            mcpBridge.round = 0;
+            mcpBridge.backoff = 1000;
+            updateMcpStatusUI();
+            sendMcpJson({ type: 'register', editorId: mcpBridge.editorId, info: buildMcpStatusInfo() });
+            sendMcpJson({ type: 'catalog', tools: buildMcpEditorCatalog() });
+        });
+
+        ws.addEventListener('message', (ev) => {
+            if (token !== mcpBridge.attemptToken) return;
+            let msg;
+            try { msg = JSON.parse(String(ev.data)); } catch (e) { return; }
+            if (!msg || typeof msg !== 'object') return;
+            if (msg.type === 'tool_call' && typeof msg.id === 'string' && typeof msg.name === 'string') {
+                mcpBridge.calls++;
+                try {
+                    const res = runIgevMcpTool(msg.name, msg.arguments);
+                    mcpBridge.activity = [{ t: Date.now(), name: msg.name, ok: true }, ...mcpBridge.activity].slice(0, MCP_ACTIVITY_CAP);
+                    updateMcpStatusUI();
+                    scheduleMcpStatusUpdate();
+                    sendMcpJson({
+                        type: 'tool_result',
+                        id: msg.id,
+                        ok: true,
+                        result: { content: [{ type: 'text', text: JSON.stringify(res, null, 2) }] }
+                    });
+                } catch (err) {
+                    const errMsg = err instanceof Error ? err.message : String(err);
+                    mcpBridge.activity = [{ t: Date.now(), name: msg.name, ok: false, error: errMsg }, ...mcpBridge.activity].slice(0, MCP_ACTIVITY_CAP);
+                    updateMcpStatusUI();
+                    sendMcpJson({ type: 'tool_result', id: msg.id, ok: false, error: errMsg });
+                }
+            }
+        });
+
+        ws.addEventListener('close', () => {
+            if (token !== mcpBridge.attemptToken) return;
+            if (mcpBridge.connectTimer !== null) { clearTimeout(mcpBridge.connectTimer); mcpBridge.connectTimer = null; }
+            mcpBridge.ws = null;
+            mcpBridge.status = 'disconnected';
+            updateMcpStatusUI();
+            scheduleMcpReconnect();
+        });
+
+        ws.addEventListener('error', () => {
+            /* close handler schedules reconnect */
+        });
+    }
+
+    function initIgevMcpBridge() {
+        const mcpModalEl = document.getElementById('mcpModal');
+        if (mcpModalEl) {
+            mcpModalEl.addEventListener('click', function(e) {
+                if (e.target.id === 'mcpModal') closeMcpModal();
+            });
+        }
+        const portInput = document.getElementById('mcpPortInput');
+        const tokenInput = document.getElementById('mcpTokenInput');
+        const enabledToggle = document.getElementById('mcpEnabledToggle');
+        if (portInput) portInput.addEventListener('input', updateMcpConfigSnippet);
+        if (tokenInput) tokenInput.addEventListener('input', updateMcpConfigSnippet);
+        if (enabledToggle) {
+            enabledToggle.addEventListener('change', function() {
+                updateMcpToggleLabel(this.checked);
+                saveMcpSettingsAndReconnect();
+            });
+        }
+
+        ['onAfterTaskAdd', 'onAfterTaskUpdate', 'onAfterTaskDelete', 'onAfterLinkAdd', 'onAfterLinkUpdate', 'onAfterLinkDelete'].forEach((evt) => {
+            if (typeof gantt.attachEvent === 'function') {
+                gantt.attachEvent(evt, scheduleMcpStatusUpdate);
+            }
+        });
+
+        window.addEventListener('beforeunload', () => {
+            sendMcpJson({ type: 'disconnect_hint', reason: 'page-reload' });
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                const cfg = loadMcpConfig();
+                if (cfg.enabled && mcpBridge.status === 'disconnected') {
+                    mcpBridge.round = 0;
+                    mcpBridge.backoff = 1000;
+                    connectIgevMcp();
+                }
+            }
+        });
+
+        updateMcpStatusUI();
+        connectIgevMcp();
+    }
+
+    initIgevMcpBridge();
 </script>
 </body>
 </html>

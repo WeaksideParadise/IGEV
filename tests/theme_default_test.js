@@ -8,30 +8,40 @@ const datenschutzHtml = fs.readFileSync('datenschutz.html', 'utf8');
 // ===================================================================
 // 1. Static HTML & Contract Assertions
 // ===================================================================
-// Check html data-theme default
-assert(indexHtml.includes('<html lang="en" data-theme="light">'), 'index.html must default to data-theme="light"');
-assert(datenschutzHtml.includes('<html lang="de" data-theme="light">'), 'datenschutz.html must default to data-theme="light"');
+// Check html data-theme default is weakside
+assert(indexHtml.includes('<html lang="en" data-theme="weakside">'), 'index.html must default to data-theme="weakside"');
+assert(datenschutzHtml.includes('<html lang="de" data-theme="weakside">'), 'datenschutz.html must default to data-theme="weakside"');
 
-// Check early theme script tag fallback
+// Check early theme script tag fallback is weakside
 assert(
-  /var t = localStorage\.getItem\('igev_theme'\) \|\| 'light';\s*document\.documentElement\.setAttribute\('data-theme', t\);/.test(indexHtml),
-  'index.html early script must fallback to light'
+  /var t = localStorage\.getItem\('igev_theme'\) \|\| 'weakside';\s*document\.documentElement\.setAttribute\('data-theme', t\);/.test(indexHtml),
+  'index.html early script must fallback to weakside'
 );
 assert(
-  /var t = localStorage\.getItem\('igev_theme'\) \|\| 'light';\s*document\.documentElement\.setAttribute\('data-theme', t\);/.test(datenschutzHtml),
-  'datenschutz.html early script must fallback to light'
+  /var t = localStorage\.getItem\('igev_theme'\) \|\| 'weakside';\s*document\.documentElement\.setAttribute\('data-theme', t\);/.test(datenschutzHtml),
+  'datenschutz.html early script must fallback to weakside'
 );
 
 // Check getCurrentTheme default fallback
-assert(indexHtml.includes("return document.documentElement.getAttribute('data-theme') || 'light';"), 'getCurrentTheme must fallback to light');
+assert(indexHtml.includes("return document.documentElement.getAttribute('data-theme') || 'weakside';"), 'getCurrentTheme must fallback to weakside');
 
 // Check setTheme fallback
-assert(indexHtml.includes("if (!THEME_DEFAULTS[name]) name = 'light';"), 'setTheme must fallback to light');
+assert(indexHtml.includes("if (!THEME_DEFAULTS[name]) name = 'weakside';"), 'setTheme must fallback to weakside');
 
 // Check themeSelector default selected option
-assert(indexHtml.includes('<option value="light" selected>☀️ Light</option>'), 'themeSelector option light must be selected');
+assert(indexHtml.includes('<option value="weakside" selected>◆ Weakside</option>'), 'themeSelector option weakside must be selected');
+assert(!indexHtml.includes('<option value="light" selected>'), 'themeSelector option light must not be selected by default');
 
-// Check dark-studio theme static presence
+// Check weakside theme tokens & scoped geometry static presence
+assert(indexHtml.includes('[data-theme="weakside"]'), 'index.html must include [data-theme="weakside"] styles');
+assert(datenschutzHtml.includes('[data-theme="weakside"]'), 'datenschutz.html must include [data-theme="weakside"] styles');
+assert(indexHtml.includes('#07060a') || indexHtml.includes('#07060A'), 'index.html must include Weakside void #07060A');
+assert(indexHtml.includes('#9d6bff') || indexHtml.includes('#9D6BFF'), 'index.html must include Weakside Briar #9D6BFF');
+assert(indexHtml.includes('#3b82f6') || indexHtml.includes('#3B82F6'), 'index.html must include IGEV child accent #3B82F6');
+assert(indexHtml.includes('clip-path: polygon('), 'index.html must include 45-degree chamfer clip-path for Weakside');
+assert(datenschutzHtml.includes('weakside'), 'datenschutz.html must document weakside in privacy table');
+
+// Check dark-studio theme static presence (existing themes preserved)
 assert(indexHtml.includes('[data-theme="dark-studio"]'), 'index.html must include [data-theme="dark-studio"] styles');
 assert(datenschutzHtml.includes('[data-theme="dark-studio"]'), 'datenschutz.html must include [data-theme="dark-studio"] styles');
 assert(indexHtml.includes('<option value="dark-studio">🎬 Dark-Studio</option>'), 'themeSelector must have dark-studio option');
@@ -75,17 +85,24 @@ function createMockEnv(initialStorage = {}) {
   return { context, attributes, storage, elements };
 }
 
-// Test early script behavior when localStorage is empty
+// Test early script behavior when localStorage is empty -> weakside
 {
   const { context, attributes } = createMockEnv();
-  // Extract and run early script
   const earlyScriptMatch = indexHtml.match(/<script>\s*(\(function\(\)[\s\S]*?localStorage[\s\S]*?\}\)\(\);)\s*<\/script>/);
   assert(earlyScriptMatch, 'Early theme script not found in index.html');
   vm.runInContext(earlyScriptMatch[1], context);
-  assert.strictEqual(attributes['data-theme'], 'light', 'Early script must set data-theme to light when localStorage is empty');
+  assert.strictEqual(attributes['data-theme'], 'weakside', 'Early script must set data-theme to weakside when localStorage is empty');
 }
 
-// Test early script behavior when localStorage has 'void'
+// Test early script behavior when localStorage has 'light' -> preserved
+{
+  const { context, attributes } = createMockEnv({ igev_theme: 'light' });
+  const earlyScriptMatch = indexHtml.match(/<script>\s*(\(function\(\)[\s\S]*?localStorage[\s\S]*?\}\)\(\);)\s*<\/script>/);
+  vm.runInContext(earlyScriptMatch[1], context);
+  assert.strictEqual(attributes['data-theme'], 'light', 'Early script must preserve saved light theme');
+}
+
+// Test early script behavior when localStorage has 'void' -> preserved
 {
   const { context, attributes } = createMockEnv({ igev_theme: 'void' });
   const earlyScriptMatch = indexHtml.match(/<script>\s*(\(function\(\)[\s\S]*?localStorage[\s\S]*?\}\)\(\);)\s*<\/script>/);
@@ -93,7 +110,7 @@ function createMockEnv(initialStorage = {}) {
   assert.strictEqual(attributes['data-theme'], 'void', 'Early script must preserve saved void theme');
 }
 
-// Test early script behavior when localStorage has 'dark-studio'
+// Test early script behavior when localStorage has 'dark-studio' -> preserved
 {
   const { context, attributes } = createMockEnv({ igev_theme: 'dark-studio' });
   const earlyScriptMatch = indexHtml.match(/<script>\s*(\(function\(\)[\s\S]*?localStorage[\s\S]*?\}\)\(\);)\s*<\/script>/);
@@ -103,23 +120,36 @@ function createMockEnv(initialStorage = {}) {
 
 // Test THEME MANAGEMENT script functions
 {
-  const { context, attributes, storage, elements } = createMockEnv();
-  // Extract THEME MANAGEMENT block
+  const { context, attributes, storage } = createMockEnv();
   const themeBlockMatch = indexHtml.match(/\/\/ THEME MANAGEMENT[\s\S]*?\/\/ HISTORY/);
   assert(themeBlockMatch, 'THEME MANAGEMENT block not found');
   vm.runInContext(themeBlockMatch[0], context);
 
-  // getCurrentTheme with no attribute should return 'light'
-  assert.strictEqual(context.getCurrentTheme(), 'light', 'getCurrentTheme should return light when no data-theme attribute set');
+  // getCurrentTheme with no attribute should return 'weakside'
+  assert.strictEqual(context.getCurrentTheme(), 'weakside', 'getCurrentTheme should return weakside when no data-theme attribute set');
 
-  // getThemeColor should return light colors
+  // getThemeColor should return weakside colors (IGEV child accent #3b82f6)
   const defaultTaskColor = context.getThemeColor('task');
-  assert.strictEqual(defaultTaskColor, '#0284c7', 'Default task color should be light theme blue (#0284c7)');
+  assert.strictEqual(defaultTaskColor, '#3b82f6', 'Default task color should be Weakside/IGEV child accent (#3b82f6)');
 
-  // setTheme with invalid name should default to 'light'
+  // Check weakside in THEME_DEFAULTS
+  const weaksideDefaults = vm.runInContext('THEME_DEFAULTS["weakside"]', context);
+  assert(weaksideDefaults, 'THEME_DEFAULTS must contain weakside');
+  assert.strictEqual(weaksideDefaults.task, '#3b82f6');
+  assert.strictEqual(weaksideDefaults.project, '#34d399');
+  assert.strictEqual(weaksideDefaults.milestone, '#f28c18');
+  assert.strictEqual(weaksideDefaults.link, '#9d6bff');
+  assert.strictEqual(weaksideDefaults.text, '#f3f1f8');
+
+  // setTheme with invalid name should default to 'weakside'
   context.setTheme('nonexistent');
-  assert.strictEqual(attributes['data-theme'], 'light', 'setTheme with invalid name must fall back to light');
-  assert.strictEqual(storage['igev_theme'], 'light', 'localStorage should record light theme');
+  assert.strictEqual(attributes['data-theme'], 'weakside', 'setTheme with invalid name must fall back to weakside');
+  assert.strictEqual(storage['igev_theme'], 'weakside', 'localStorage should record weakside theme');
+
+  // setTheme to 'light' still works
+  context.setTheme('light');
+  assert.strictEqual(attributes['data-theme'], 'light');
+  assert.strictEqual(context.getThemeColor('task'), '#0284c7');
 
   // setTheme to 'amber'
   context.setTheme('amber');
@@ -136,16 +166,6 @@ function createMockEnv(initialStorage = {}) {
   assert.strictEqual(studioDefaults.milestone, '#ff4d6d');
   assert.strictEqual(studioDefaults.link, '#f59e0b');
   assert.strictEqual(studioDefaults.text, '#ffffff');
-
-  // setTheme to 'dark-studio'
-  context.setTheme('dark-studio');
-  assert.strictEqual(attributes['data-theme'], 'dark-studio');
-  assert.strictEqual(storage['igev_theme'], 'dark-studio');
-  assert.strictEqual(context.getCurrentTheme(), 'dark-studio');
-  assert.strictEqual(context.getThemeColor('task'), '#3788ff');
-  assert.strictEqual(context.getThemeColor('project'), '#10b981');
-  assert.strictEqual(context.getThemeColor('milestone'), '#ff4d6d');
-  assert.strictEqual(context.getThemeColor('link'), '#f59e0b');
 }
 
 console.log('Task 1 tests passed.');

@@ -85,7 +85,8 @@ Real-world project planning requires versatile dependencies. IGEV supports all 4
 ## 🎨 Themes & Aesthetics
 
 IGEV features a curated collection of built-in themes to match your work environment:
-* **Light**: Clean, high-contrast palette optimized for daytime work and stakeholder presentations (Default).
+* **Weakside (Default)**: WeaksideParadise Obsidian Hardware Telemetry theme (`#07060A` void, `#9D6BFF` Briar, `#F28C18` Tangerine, `#3B82F6` IGEV accent) with sharp zero-radius geometry, L-bracket corners, and 45° chamfered notches.
+* **Light**: Clean, high-contrast palette optimized for daytime work and stakeholder presentations.
 * **Dark-Studio**: Sleek charcoal and slate aesthetic inspired by professional creative workstations (Photoshop, Premiere Pro).
 * **Void**: Cyberpunk-inspired deep navy with neon accents for focused late-night deep work.
 * **Amber & Matrix**: Retro-futuristic terminal themes for classic monochromatic console enthusiasts.
@@ -108,6 +109,37 @@ If you prefer running with a local preview server (via Wrangler / Cloudflare):
 npm install
 npm run dev
 ```
+
+---
+
+## 🤖 MCP Server (External AI Agents)
+
+IGEV includes a zero-dependency **Model Context Protocol (MCP)** sidecar (`mcp-server/index.mjs`) that lets external AI agents (Claude Desktop, Claude Code, Cursor, Antigravity, etc.) inspect and edit your live Gantt chart in real time.
+
+1. Start the MCP server:
+   ```bash
+   npm run mcp
+   ```
+   By default it binds to `127.0.0.1:3061` with:
+   - **MCP Streamable-HTTP endpoint**: `http://127.0.0.1:3061/mcp`
+   - **Health check**: `GET http://127.0.0.1:3061/health`
+   - **Browser WebSocket bridge**: `ws://127.0.0.1:3061/ws` (IGEV connects automatically when opened locally, or configure it under **View ▸ MCP Server**)
+
+2. Point your MCP client to `http://127.0.0.1:3061/mcp`:
+   ```json
+   {
+     "mcpServers": {
+       "igev": {
+         "url": "http://127.0.0.1:3061/mcp"
+       }
+     }
+   }
+   ```
+
+3. Optional environment variables:
+   - `MCP_PORT` — override port (default `3061`)
+   - `MCP_HOST` — override bind host (default `127.0.0.1`)
+   - `MCP_TOKEN` (or `--token=<secret>`) — require `Authorization: Bearer <secret>` on `/mcp` and `?token=<secret>` on `/ws`
 
 ---
 

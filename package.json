@@ -8,6 +8,7 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "preview": "wrangler preview",
+    "mcp": "node mcp-server/index.mjs",
     "feedback-server": "node scripts/feedback-server.js",
     "test": "node tests/full_verification_suite.js"
   },

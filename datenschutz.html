@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="light">
+<html lang="de" data-theme="weakside">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
     <!-- Favicon & Branding -->
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-    <meta name="theme-color" content="#04070e">
+    <meta name="theme-color" content="#07060a">
 
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.0.8/400.css" rel="stylesheet">
@@ -17,7 +17,7 @@
     <script>
       (function() {
         try {
-          var t = localStorage.getItem('igev_theme') || 'light';
+          var t = localStorage.getItem('igev_theme') || 'weakside';
           document.documentElement.setAttribute('data-theme', t);
         } catch(e) {}
       })();
@@ -193,6 +193,121 @@
             --font-body: 'Space Grotesk', system-ui, sans-serif;
             --font-display: 'Chakra Petch', system-ui, sans-serif;
             --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        }
+
+        [data-theme="weakside"] {
+            --wp-void: #07060a;
+            --wp-abyss: #0c0b12;
+            --wp-panel: #121119;
+            --wp-raise: #1b1926;
+            --wp-line: #2c283c;
+            --wp-line2: #4f496b;
+            --wp-ink: #f3f1f8;
+            --wp-dim: #b2adc4;
+            --wp-faint: #8a84a0;
+            --wp-cyan: #3b82f6;
+            --wp-amber: #f28c18;
+            --wp-magenta: #9d6bff;
+            --wp-lime: #34d399;
+
+            --bg: var(--wp-void);
+            --bg-surface: var(--wp-abyss);
+            --bg-raised: var(--wp-raise);
+            --bg-panel: var(--wp-panel);
+            --border: var(--wp-line);
+            --border-strong: var(--wp-line2);
+            --text: var(--wp-ink);
+            --text-dim: var(--wp-dim);
+            --text-faint: var(--wp-faint);
+            --accent: var(--wp-cyan);
+            --accent-2: var(--wp-amber);
+            --accent-3: var(--wp-magenta);
+            --accent-4: var(--wp-lime);
+            --shadow-glow: none;
+
+            --font-body: 'Space Grotesk', system-ui, sans-serif;
+            --font-display: 'Chakra Petch', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+            color-scheme: dark;
+        }
+
+        [data-theme="weakside"] ::selection {
+            background: rgba(157, 107, 255, 0.30);
+            color: #f3f1f8;
+        }
+
+        [data-theme="weakside"] :focus-visible {
+            outline: 2px solid #9d6bff;
+            outline-offset: 2px;
+        }
+
+        [data-theme="weakside"] .top-bar,
+        [data-theme="weakside"] .brand-logo,
+        [data-theme="weakside"] .back-btn,
+        [data-theme="weakside"] .section-card,
+        [data-theme="weakside"] .highlight-box,
+        [data-theme="weakside"] .code-pill,
+        [data-theme="weakside"] table,
+        [data-theme="weakside"] .badge-version {
+            border-radius: 0 !important;
+        }
+
+        [data-theme="weakside"] .section-card,
+        [data-theme="weakside"] .highlight-box {
+            position: relative;
+            background: #121119;
+            border: 1px solid #2c283c;
+        }
+
+        [data-theme="weakside"] .section-card::before,
+        [data-theme="weakside"] .section-card::after {
+            content: '';
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            pointer-events: none;
+        }
+
+        [data-theme="weakside"] .section-card::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid #4f496b;
+            border-left: 2px solid #4f496b;
+        }
+
+        [data-theme="weakside"] .section-card::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 2px solid #4f496b;
+            border-right: 2px solid #4f496b;
+        }
+
+        [data-theme="weakside"] .back-btn {
+            background: #1b1926;
+            border: 1px solid #2c283c;
+            color: #b2adc4;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+        }
+
+        [data-theme="weakside"] .back-btn:hover {
+            background: #262334;
+            border-color: #9d6bff;
+            color: #f3f1f8;
+        }
+
+        [data-theme="weakside"] body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            background: repeating-linear-gradient(to bottom, rgba(243, 241, 248, 0.02) 0 1px, transparent 1px 3px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            [data-theme="weakside"] body::after {
+                display: none;
+            }
         }
 
         * { box-sizing: border-box; }
@@ -553,7 +668,7 @@
             <tbody>
                 <tr>
                     <td><code class="code-pill">igev_theme</code></td>
-                    <td>Ausgewähltes Farbthema (z. B. <em>void</em>, <em>light</em>, <em>amber</em>, <em>matrix</em>, <em>dark-studio</em>) zur konsistenten visuellen Darstellung.</td>
+                    <td>Ausgewähltes Farbthema (z. B. <em>weakside</em>, <em>void</em>, <em>light</em>, <em>amber</em>, <em>matrix</em>, <em>dark-studio</em>) zur konsistenten visuellen Darstellung.</td>
                     <td>Ausschließlich lokal im Webbrowser</td>
                 </tr>
                 <tr>
