@@ -174,12 +174,3 @@ IGEV includes a zero-dependency **Model Context Protocol (MCP)** sidecar (`mcp-s
 * **100% Client-Side**: All rendering, calculation, editing, and exports happen locally inside your browser sandbox.
 * **No Telemetry or Tracking**: No analytical cookies, no telemetry beacons, and no remote data transfers.
 * **Zero Lock-In**: Export your entire workspace to open `.json` at any time, or generate `.csv` files for spreadsheets (Excel, LibreOffice, Google Sheets).
-
----
-
-## 👤 Author & License
-
-Created by **Markus Meier**  
-* Website & Portfolio: [weaksideparadise.me](https://weaksideparadise.me)  
-* Legal Notice / Impressum: [weaksideparadise.me/impressum.html](https://weaksideparadise.me/impressum.html)  
-* License: [MIT License](LICENSE)
