@@ -546,7 +546,8 @@
             padding-left: max(14px, env(safe-area-inset-left));
             padding-right: max(14px, env(safe-area-inset-right));
             display: flex; align-items: center; justify-content: space-between;
-            box-sizing: border-box; z-index: 20; position: relative;
+            /* Above the empty-state overlay (z 60) so toolbar dropdowns are never covered */
+            box-sizing: border-box; z-index: 70; position: relative;
             flex: 0 0 auto; gap: 8px; flex-wrap: wrap;
         }
 
@@ -994,7 +995,10 @@
            ========================================================== */
         .empty-state-overlay {
             position: absolute;
-            top: 50px; left: 0; right: 0; bottom: 0;
+            /* --header-h / --footer-h are measured live (header wraps on phones) */
+            top: var(--header-h, 52px); left: 0; right: 0; bottom: var(--footer-h, 28px);
+            padding: 12px;
+            box-sizing: border-box;
             display: none;
             align-items: center;
             justify-content: center;
@@ -1012,6 +1016,10 @@
             border-radius: 8px;
             padding: 24px 30px;
             max-width: 440px;
+            max-height: 100%;
+            overflow-y: auto;
+            box-sizing: border-box;
+            overscroll-behavior: contain;
             text-align: center;
             animation: fadeInCard 0.25s ease-out;
         }
@@ -1300,8 +1308,9 @@
         .grid-expand-tab {
             position: fixed;
             left: 0;
-            top: 56px;
-            z-index: 15;
+            /* Sit just below the (possibly wrapped) header instead of behind it */
+            top: calc(var(--header-h, 52px) + 8px);
+            z-index: 65;
             display: none;
             align-items: center;
             gap: 6px;
@@ -1429,7 +1438,7 @@
             right: max(14px, env(safe-area-inset-right));
             bottom: calc(44px + env(safe-area-inset-bottom));
             display: flex; flex-direction: column; align-items: center; gap: 6px;
-            z-index: 100;
+            z-index: 50;
         }
         .zoom-controls button {
             width: 44px; height: 44px; border-radius: 50%;
@@ -1802,7 +1811,72 @@
                 left: 0 !important; top: 0 !important;
                 height: 100% !important; max-height: 100% !important;
                 border-radius: 0;
+                overflow-y: auto !important;
             }
+        }
+
+        /* ==========================================================
+           MOBILE / TOUCH ADAPTATION
+           ========================================================== */
+        /* Lightbox: themed time row that wraps instead of clipping */
+        .gantt_cal_light .gantt_section_time,
+        .gantt_cal_light .gantt_time {
+            background: transparent !important;
+        }
+        @media (max-width: 600px) {
+            .gantt_cal_light .gantt_section_time {
+                height: auto !important;
+                display: flex !important;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px;
+                padding-bottom: 8px;
+            }
+            .gantt_cal_light .gantt_section_time .gantt_time_selects,
+            .gantt_cal_light .gantt_section_time .gantt_duration { float: none !important; margin: 0 !important; }
+            .gantt_cal_light .gantt_section_time .gantt_duration_end_date { display: none !important; }
+            .gantt_cal_light_wide .gantt_cal_lsection { width: auto !important; float: none !important; text-align: left !important; }
+            .gantt_cal_light_wide .gantt_cal_ltext, .gantt_cal_light_wide .gantt_section_time { margin-left: 0 !important; }
+            .gantt_cal_light .gantt_btn_set, .gantt_cal_light .gantt_btn { min-height: 44px; }
+        }
+
+        /* Compact two-row header on phones: brand+search, then icon toolbar */
+        @media (max-width: 600px) {
+            .controls { padding: 6px 8px; gap: 6px; }
+            .brand-area { flex: 1 1 100%; min-width: 0; gap: 8px; }
+            .controls h2 { font-size: 1rem; }
+            .controls .badge-version { display: none; }
+            .search-container { flex: 1 1 auto; min-width: 0; }
+            .search-input, .search-input:focus { width: 100%; box-sizing: border-box; min-height: 36px; }
+            .toolbar-group { flex: 1 1 100%; flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
+            .toolbar-group .btn-label { display: none; }
+            .toolbar-group > button,
+            .toolbar-group > .dropdown { flex: 1 1 0; min-width: 0; }
+            .toolbar-group > button,
+            .toolbar-group .dropdown-btn {
+                justify-content: center; min-height: 40px; padding: 6px 4px; font-size: 1rem; width: 100%;
+            }
+            .app-footer a { padding: 6px 0; }
+        }
+
+        /* Touch screens: finger-sized targets (WCAG 2.5.5) */
+        @media (pointer: coarse) {
+            .search-input { font-size: 16px; } /* prevents iOS focus-zoom */
+            .dropdown-item { min-height: 44px; }
+            .context-item { min-height: 44px; }
+            .grid-toggle-inline-btn { width: 30px; height: 30px; font-size: 0.85rem; position: relative; }
+            .grid-toggle-inline-btn::after { content: ""; position: absolute; inset: -8px; }
+            .grid-expand-tab { min-height: 44px; padding: 8px 14px; font-size: 0.9rem; }
+        }
+
+        /* Landscape phones: reclaim vertical space */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .controls { min-height: 0; padding-top: 4px; padding-bottom: 4px; }
+            .controls .badge-version, .toolbar-group .btn-label { display: none; }
+            .app-footer { min-height: 22px; padding-top: 2px; padding-bottom: max(2px, env(safe-area-inset-bottom)); }
+            .app-footer-left { display: none; }
+            .empty-state-card { padding: 14px 18px; }
+            .empty-state-card .icon { display: none; }
         }
     </style>
     <style id="dynamic-link-styles"></style>
@@ -1821,14 +1895,14 @@
     </div>
 
     <div class="toolbar-group">
-        <button id="undoBtn" class="secondary" title="Undo (Ctrl+Z)" disabled>↩ Undo</button>
-        <button id="redoBtn" class="secondary" title="Redo (Ctrl+Y)" disabled>↪ Redo</button>
-        <button class="primary-btn" onclick="quickAddTask()" title="Add Task at Current View">➕ Task</button>
-        <button class="secondary" onclick="showToday()" title="Jump to Today (Space)">📅 Today</button>
+        <button id="undoBtn" class="secondary" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↩<span class="btn-label"> Undo</span></button>
+        <button id="redoBtn" class="secondary" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↪<span class="btn-label"> Redo</span></button>
+        <button class="primary-btn" onclick="quickAddTask()" title="Add Task at Current View" aria-label="Add task">➕<span class="btn-label"> Task</span></button>
+        <button class="secondary" onclick="showToday()" title="Jump to Today (Space)" aria-label="Jump to today">📅<span class="btn-label"> Today</span></button>
 
         <!-- File Menu Dropdown -->
         <div class="dropdown">
-            <button id="fileMenuBtn" class="secondary dropdown-btn" aria-haspopup="true" aria-expanded="false" title="File options">📁 File ▾</button>
+            <button id="fileMenuBtn" class="secondary dropdown-btn" aria-haspopup="true" aria-expanded="false" title="File options" aria-label="File menu">📁<span class="btn-label"> File</span> ▾</button>
             <div id="fileDropdown" class="dropdown-menu">
                 <button class="dropdown-item" onclick="document.getElementById('fileInput').click()">📂 Import JSON</button>
                 <button class="dropdown-item" onclick="saveData()">💾 Export JSON</button>
@@ -1840,7 +1914,7 @@
 
         <!-- View Menu Dropdown -->
         <div class="dropdown">
-            <button id="viewMenuBtn" class="secondary dropdown-btn" aria-haspopup="true" aria-expanded="false" title="View & Settings">⚙️ View ▾</button>
+            <button id="viewMenuBtn" class="secondary dropdown-btn" aria-haspopup="true" aria-expanded="false" title="View & Settings" aria-label="View and settings menu">⚙️<span class="btn-label"> View</span> ▾</button>
             <div id="viewDropdown" class="dropdown-menu">
                 <button class="dropdown-item" id="lockToggleBtn" onclick="toggleLock()">🔓 Edit Mode</button>
                 <button class="dropdown-item" id="magnetToggleBtn" onclick="toggleMagnetism()">🧲 Snap: Off</button>
@@ -1980,13 +2054,16 @@
             <tr><td><kbd>Shift</kbd> + <kbd>Wheel</kbd></td><td>Scroll timeline horizontally</td></tr>
             <tr><td><kbd>Double Click</kbd> Cell</td><td>Create task at specific date</td></tr>
             <tr><td><kbd>Double Click</kbd> Link</td><td>Edit dependency link style/type</td></tr>
+            <tr><td><kbd>Double Tap</kbd></td><td>Edit task or create on empty cell</td></tr>
+            <tr><td><kbd>Long Press</kbd></td><td>Open task or canvas context menu</td></tr>
+            <tr><td><kbd>Pinch</kbd></td><td>Zoom timeline scale</td></tr>
             <tr><td><kbd>?</kbd></td><td>Open this shortcuts guide</td></tr>
         </table>
         
         <!-- Developer Reference in Help Modal -->
-        <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--text-dim);">
+        <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.8rem; color: var(--text-dim);">
             <span>Developer &amp; Legal:</span>
-            <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
                 <a href="https://weaksideparadise.me/impressum.html" target="_blank" rel="noopener noreferrer" style="color: var(--text-dim); text-decoration: none;">Impressum</a>
                 <span style="color: var(--border-strong);">•</span>
                 <a href="datenschutz.html" style="color: var(--text-dim); text-decoration: none;">Datenschutz</a>
@@ -2313,7 +2390,7 @@
         applyLockState();
 
         gantt.config.show_grid = true;
-        gantt.config.grid_width = isSmallScreen ? 260 : 400;
+        gantt.config.grid_width = isSmallScreen ? Math.min(200, Math.round(window.innerWidth * 0.52)) : 400;
         updateGridToggleBtn();
 
         currentZoomIndex = 4;
@@ -2420,16 +2497,20 @@
             name: "text",
             label: '<div class="grid-header-label"><button type="button" class="grid-toggle-inline-btn" onclick="toggleGrid(event)" title="Collapse task list (◀)">◀</button><span>Task Name</span></div>',
             tree: true,
-            width: isSmallScreen ? 150 : 230,
-            min_width: 120,
+            width: isSmallScreen ? 120 : 230,
+            min_width: isSmallScreen ? 90 : 120,
             resize: true
         },
-        { name: "start_date", label: "Start", align: "center", width: isSmallScreen ? 70 : 85, resize: true }
+        isSmallScreen
+            // Phones: compact "10 Dec" dates so the column isn't truncated to "2026-12-0"
+            ? { name: "start_date", label: "Start", align: "center", width: 56, resize: true,
+                template: (task) => gantt.date.date_to_str("%d %M")(task.start_date) }
+            : { name: "start_date", label: "Start", align: "center", width: 85, resize: true }
     ];
     if (!isSmallScreen) {
         ganttColumns.push({ name: "duration", label: "Days", align: "center", width: 45, resize: true });
     }
-    ganttColumns.push({ name: "add", width: 40 });
+    ganttColumns.push({ name: "add", width: isSmallScreen ? 34 : 40 });
     gantt.config.columns = ganttColumns;
 
     gantt.locale.labels.section_type = "Element Type";
@@ -3291,6 +3372,23 @@
     }
     updateGridToggleBtn();
 
+    function syncChromeHeights() {
+        const rootStyle = document.documentElement.style;
+        const header = document.querySelector('.controls');
+        const footer = document.querySelector('.app-footer');
+        if (header) rootStyle.setProperty('--header-h', header.offsetHeight + 'px');
+        if (footer) rootStyle.setProperty('--footer-h', footer.offsetHeight + 'px');
+    }
+    if (typeof ResizeObserver === 'function') {
+        const chromeObserver = new ResizeObserver(syncChromeHeights);
+        ['.controls', '.app-footer'].forEach(sel => {
+            const el = document.querySelector(sel);
+            if (el) chromeObserver.observe(el);
+        });
+    }
+    window.addEventListener('resize', syncChromeHeights);
+    syncChromeHeights();
+
     // ===================================================================
     // SEARCH & FILTER
     // ===================================================================
@@ -3842,6 +3940,9 @@
     // ===================================================================
     let activeContextTaskId = null;
     let activeContextDate = null;
+    let contextMenuOpenedAt = 0;
+    let lastTouchEndTime = 0;
+    let lightboxTouchGuardUntil = 0;
 
     function getTaskIdFromPointerEvent(e) {
         if (typeof gantt !== 'undefined' && typeof gantt.locate === 'function') {
@@ -3918,6 +4019,7 @@
         menu.style.left = clampedX + 'px';
         menu.style.top = clampedY + 'px';
         menu.style.visibility = 'visible';
+        contextMenuOpenedAt = Date.now();
     }
 
     function hideContextMenu() {
@@ -3945,10 +4047,20 @@
         let touchStartY = 0;
         let touchTarget = null;
         let longPressFired = false;
+        let touchMoved = false;
+        let lastTapTime = 0;
+        let lastTapX = 0;
+        let lastTapY = 0;
 
         ganttContainer.addEventListener('touchstart', function(e) {
             if (e.touches.length !== 1) {
                 if (touchTimer) { clearTimeout(touchTimer); touchTimer = null; }
+                touchTarget = null;
+                return;
+            }
+            if (e.target && e.target.closest && e.target.closest('button, input, select, textarea, a, .custom-grid-splitter, #customContextMenu')) {
+                if (touchTimer) { clearTimeout(touchTimer); touchTimer = null; }
+                touchTarget = null;
                 return;
             }
             const touch = e.touches[0];
@@ -3956,6 +4068,7 @@
             touchStartY = touch.clientY;
             touchTarget = touch.target;
             longPressFired = false;
+            touchMoved = false;
 
             if (touchTimer) clearTimeout(touchTimer);
             touchTimer = setTimeout(function() {
@@ -3972,38 +4085,70 @@
 
                 showContextMenu(touchStartX, touchStartY, taskId, clickDate);
             }, 400);
-        }, { passive: true });
+        }, { passive: true, capture: true });
 
-        ganttContainer.addEventListener('touchmove', function(e) {
-            if (!touchTimer) return;
+        window.addEventListener('touchmove', function(e) {
+            if (!touchTarget) return;
             if (e.touches.length > 0) {
                 const touch = e.touches[0];
                 const dist = Math.hypot(touch.clientX - touchStartX, touch.clientY - touchStartY);
                 if (dist > 8) {
-                    clearTimeout(touchTimer);
-                    touchTimer = null;
+                    touchMoved = true;
+                    if (touchTimer) {
+                        clearTimeout(touchTimer);
+                        touchTimer = null;
+                    }
                 }
             }
-        }, { passive: true });
+        }, { passive: true, capture: true });
 
-        ganttContainer.addEventListener('touchend', function(e) {
+        window.addEventListener('touchend', function(e) {
             if (touchTimer) {
                 clearTimeout(touchTimer);
                 touchTimer = null;
             }
+            const now = Date.now();
+            lastTouchEndTime = now;
+            const currentTarget = touchTarget;
+            touchTarget = null;
+
             if (longPressFired) {
                 if (e.cancelable) e.preventDefault();
-                setTimeout(function() { longPressFired = false; }, 100);
+                setTimeout(function() { longPressFired = false; }, 150);
+                return;
             }
-        });
 
-        ganttContainer.addEventListener('touchcancel', function() {
+            if (
+                !touchMoved &&
+                currentTarget &&
+                ganttContainer.contains(currentTarget) &&
+                !(currentTarget.closest && currentTarget.closest('button, input, select, textarea, a, .custom-grid-splitter, .gantt_task_line, .gantt_link_control, .gantt_grid_head_cell'))
+            ) {
+                if (now - lastTapTime < 320 && Math.hypot(touchStartX - lastTapX, touchStartY - lastTapY) < 30) {
+                    lastTapTime = 0;
+                    const syntheticEvent = { target: currentTarget, clientX: touchStartX, clientY: touchStartY };
+                    const taskId = getTaskIdFromPointerEvent(syntheticEvent);
+                    if (!taskId && !isLocked && currentTarget.closest && currentTarget.closest('.gantt_task_cell, .gantt_filler_row, .gantt_task_row, .gantt_row, .gantt_task_bg')) {
+                        if (e.cancelable) e.preventDefault();
+                        const date = getDateFromPointerEvent(syntheticEvent, touchStartX);
+                        quickAddTaskAt(date);
+                    }
+                } else {
+                    lastTapTime = now;
+                    lastTapX = touchStartX;
+                    lastTapY = touchStartY;
+                }
+            }
+        }, { capture: true });
+
+        window.addEventListener('touchcancel', function() {
             if (touchTimer) {
                 clearTimeout(touchTimer);
                 touchTimer = null;
             }
+            touchTarget = null;
             longPressFired = false;
-        });
+        }, { capture: true });
 
         const ctxEditTask = document.getElementById('ctxEditTask');
         if (ctxEditTask) {
@@ -4130,7 +4275,13 @@
             });
         }
 
+        const dismissContextMenuIfStale = () => {
+            if (Date.now() - contextMenuOpenedAt < 500) return;
+            hideContextMenu();
+        };
+
         document.addEventListener('click', function(e) {
+            if (Date.now() - contextMenuOpenedAt < 500) return;
             const menu = document.getElementById('customContextMenu');
             if (menu && menu.style.display !== 'none' && !e.target.closest('#customContextMenu')) {
                 hideContextMenu();
@@ -4138,6 +4289,7 @@
         });
 
         document.addEventListener('touchstart', function(e) {
+            if (Date.now() - contextMenuOpenedAt < 50) return;
             const menu = document.getElementById('customContextMenu');
             if (menu && menu.style.display !== 'none' && !e.target.closest('#customContextMenu')) {
                 hideContextMenu();
@@ -4145,12 +4297,26 @@
         }, { passive: true });
 
         window.addEventListener('resize', hideContextMenu);
-        window.addEventListener('scroll', hideContextMenu, true);
+        window.addEventListener('scroll', dismissContextMenuIfStale, true);
         if (typeof gantt !== 'undefined' && typeof gantt.attachEvent === 'function') {
-            gantt.attachEvent('onGanttScroll', hideContextMenu);
+            gantt.attachEvent('onGanttScroll', dismissContextMenuIfStale);
         }
     }
     initContextMenu();
+
+    if (typeof gantt !== 'undefined' && typeof gantt.attachEvent === 'function') {
+        gantt.attachEvent('onLightbox', function() {
+            if (Date.now() - lastTouchEndTime < 400) {
+                lightboxTouchGuardUntil = Date.now() + 350;
+            }
+        });
+    }
+    document.addEventListener('click', function(e) {
+        if (Date.now() < lightboxTouchGuardUntil && e.target && e.target.closest && e.target.closest('.gantt_cal_light')) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    }, true);
 
 
     function openShortcutsModal() { document.getElementById('shortcutsModal').classList.add('show'); }
@@ -4676,7 +4842,7 @@
             }
 
             if (saved.gridWidth !== undefined && saved.gridWidth >= 50) {
-                gantt.config.grid_width = saved.gridWidth;
+                gantt.config.grid_width = isSmallScreen ? Math.min(saved.gridWidth, Math.round(window.innerWidth * 0.7)) : saved.gridWidth;
             }
 
             if (saved.isLocked !== undefined) {
